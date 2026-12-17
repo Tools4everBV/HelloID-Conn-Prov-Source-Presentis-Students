@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [2.0.0] - 2026-12-17
+
+### Breaking changes
+- Repository split: this repository `HelloID-Conn-Prov-Source-Presentis-Students` contains the students import only. `students.ps1` is renamed to `persons.ps1`.
+- The employees import (`persons.ps1` of `HelloID-Conn-Prov-Source-Presentis`) moved to [HelloID-Conn-Prov-Source-Presentis-Employees](https://github.com/Tools4everBV/HelloID-Conn-Prov-Source-Presentis-Employees).
+
 ## [1.0.0] - 2026-12-16
 
 ### Breaking changes
@@ -26,9 +32,6 @@ All notable changes to this project will be documented in this file. The format 
 - Description of the `ClientId` configuration field: the client ID must include the curly brackets.
 - Readme updated with the endpoints, contracts, mapping and remarks, and renamed from `readme.md` to `README.md`.
 - Reference to the forum removed from the readme.
-
-### Known limitations
-- `persons.ps1` is not updated yet.
 
 ## [0.5.1-beta] - 2024-09-23
 

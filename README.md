@@ -1,4 +1,7 @@
-# HelloID-Conn-Prov-Source-Presentis
+# HelloID-Conn-Prov-Source-Presentis-Students
+
+> [!NOTE]
+> Employees (personen) are imported with the separate connector [HelloID-Conn-Prov-Source-Presentis-Employees](https://github.com/Tools4everBV/HelloID-Conn-Prov-Source-Presentis-Employees).
 
 > [!IMPORTANT]
 > This repository contains the connector and configuration code only. The implementer is responsible for acquiring the connection details such as client ID and client secret. You might even need to sign a contract or agreement with the supplier before implementing this connector. Please contact the client's application manager to coordinate the connector requirements.
@@ -9,7 +12,7 @@
 
 ## Table of contents
 
-- [HelloID-Conn-Prov-Source-Presentis](#helloid-conn-prov-source-presentis)
+- [HelloID-Conn-Prov-Source-Presentis-Students](#helloid-conn-prov-source-presentis-students)
   - [Table of contents](#table-of-contents)
   - [Introduction](#introduction)
   - [Getting started](#getting-started)
@@ -22,24 +25,18 @@
 
 ## Introduction
 
-_HelloID-Conn-Prov-Source-Presentis_ is a _source_ connector. Presentis provides a set of REST APIs that allow you to programmatically interact with its data. The connector contains two import scripts:
-
-| Script         | Description                                                                            |
-| -------------- | -------------------------------------------------------------------------------------- |
-| `students.ps1` | Imports students (leerlingen) with their enrollment, classes and courses as contracts. |
-| `persons.ps1`  | Imports general persons (personen), for example staff.                                 |
+_HelloID-Conn-Prov-Source-Presentis-Students_ is a _source_ connector. Presentis provides a set of REST APIs that allow you to programmatically interact with its data. The `persons.ps1` script imports students (leerlingen) with their enrollment, classes and courses as contracts.
 
 The connector uses the API endpoints listed below. All list endpoints are paged with `skip` and `limit` (400 records per page).
 
-| Endpoint                                       | Used in        | Description                                                               |
-| ---------------------------------------------- | -------------- | ------------------------------------------------------------------------- |
-| `/schoollocaties`                              | both           | All school locations                                                      |
-| `/leerlingen?schoollocatie=`                   | `students.ps1` | Students per school location                                              |
-| `/klassen?schoollocatie=`                      | `students.ps1` | Classes per school location (lookup for class descriptions)               |
-| `/cursussen`                                   | `students.ps1` | All courses (lookup for course descriptions)                              |
-| `/leerlingklassen?schoollocatie=&peildatum=`   | `students.ps1` | Classes of all students per school location on the reference date (today) |
-| `/leerlingcursussen?schoollocatie=&peildatum=` | `students.ps1` | Courses of all students per school location on the reference date (today) |
-| `/personen?schoollocatie=`                     | `persons.ps1`  | Persons per school location                                               |
+| Endpoint                                       | Description                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------------- |
+| `/schoollocaties`                              | All school locations                                                      |
+| `/leerlingen?schoollocatie=`                   | Students per school location                                              |
+| `/klassen?schoollocatie=`                      | Classes per school location (lookup for class descriptions)               |
+| `/cursussen`                                   | All courses (lookup for course descriptions)                              |
+| `/leerlingklassen?schoollocatie=&peildatum=`   | Classes of all students per school location on the reference date (today) |
+| `/leerlingcursussen?schoollocatie=&peildatum=` | Courses of all students per school location on the reference date (today) |
 
 The API base URL depends on the selected environment:
 
@@ -114,7 +111,7 @@ All data is retrieved first: school locations and courses once, and classes, stu
 
 #### Mapping
 
-The `mapping.json` contains a basic mapping for `students.ps1`, to be extended with the requirements of the customer:
+The `mapping.json` contains a basic mapping for `persons.ps1`, to be extended with the requirements of the customer:
 
 | HelloID field                     | Source                                                                                                                                                                                     |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -131,7 +128,7 @@ The `mapping.json` contains a basic mapping for `students.ps1`, to be extended w
 ## Setup the connector
 
 1. Add a new source system in HelloID and select the PowerShell connector.
-2. Paste the contents of `students.ps1` (or `persons.ps1`) as the person import script.
+2. Paste the contents of `persons.ps1` as the person import script.
 3. Configure the connection settings using `configuration.json`.
 4. Import `mapping.json` and adjust the mapping as required.
 
